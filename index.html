@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>圖片標準化工具 - Web版</title>
+
+    <link rel="stylesheet" href="style.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header class="header">
+        <h1>圖片標準化工具</h1>
+        <p>所有圖片處理都在您的瀏覽器中完成，圖片不會上傳到任何伺服器。</p>
+    </header>
+
+    <main class="main-container">
+
+        <section class="mode-card">
+            <h2>模式一：單圖置中</h2>
+            <p>將單張圖片或資料夾內的所有圖片，逐一置中放入 1920x1080 的黑色畫布中。</p>
+            <div class="button-group">
+                <label class="custom-file-upload">
+                    選擇單張圖片
+                    <input type="file" id="single-file-input" accept="image/*">
+                </label>
+                <label class="custom-file-upload">
+                    選擇資料夾 (僅限電腦)
+                    <input type="file" id="single-folder-input" webkitdirectory>
+                </label>
+            </div>
+        </section>
+
+        <section class="mode-card">
+            <h2>模式二：三圖拼接</h2>
+            <p>將圖片三張一組合成為 1920x1080 的作品。剩餘圖片將以單圖模式處理。</p>
+            
+            <div class="sub-mode">
+                <h3>手動選擇</h3>
+                <label class="custom-file-upload">
+                    選擇三張圖片
+                    <input type="file" id="triptych-manual-input" multiple accept="image/*">
+                </label>
+            </div>
+
+            <div class="sub-mode">
+                <h3>批次處理</h3>
+                <label class="custom-file-upload">
+                    選擇資料夾 (僅限電腦)
+                    <input type="file" id="triptych-folder-input" webkitdirectory>
+                </label>
+            </div>
+        </section>
+
+        <section class="mode-card status-card">
+            <h2>處理進度</h2>
+            <div class="status-content">
+                <p id="status-text">準備就緒</p>
+                <progress id="progress-bar" max="100" value="0"></progress>
+                <div id="download-area"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 由 Gemini 為您打造</p>
+    </footer>
+
+</body>
+</html>
